@@ -18,3 +18,9 @@ spec:
           image: inference-api:v1.0
           ports:
             - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
